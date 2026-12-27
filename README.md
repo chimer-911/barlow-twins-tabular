@@ -6,11 +6,13 @@ Based on Zbontar et al., [*Barlow Twins: Self-Supervised Learning via Redundancy
 
 ## Core Objective
 
-Given two augmented views \((\tilde{x}^{(1)}, \tilde{x}^{(2)})\) of each unlabeled tabular minibatch, standardized projected embeddings \((Z_1, Z_2)\) produce an empirical cross-correlation matrix \(C = \frac{1}{N} Z_1^\top Z_2\). The Barlow Twins loss pushes \(C\) toward the identity matrix without requiring negative pairs or momentum encoders:
+Given two augmented views $`(\tilde{x}^{(1)}, \tilde{x}^{(2)})`$ of each unlabeled tabular minibatch, standardized projected embeddings $`(Z_1, Z_2)`$ produce an empirical cross-correlation matrix $`C = \frac{1}{N} Z_1^\top Z_2`$. The Barlow Twins loss pushes $`C`$ toward the identity matrix without requiring negative pairs or momentum encoders:
 
-$$\mathcal{L}_{\text{BT}} = \underbrace{\sum_i (1 - C_{ii})^2}_{\text{invariance}} + \lambda \underbrace{\sum_{i \neq j} C_{ij}^2}_{\text{redundancy reduction}}$$
+```math
+\mathcal{L}_{\text{BT}} = \underbrace{\sum_i (1 - C_{ii})^2}_{\text{invariance}} + \lambda \underbrace{\sum_{i \neq j} C_{ij}^2}_{\text{redundancy reduction}}
+```
 
-To detect dimensional collapse directly, `effective_rank(H)` computes the spectral entropy rank \(\exp(H(\sigma))\) of the centered embedding matrix singular values.
+To detect dimensional collapse directly, `effective_rank(H)` computes the spectral entropy rank $`\exp(H(\sigma))`$ of the centered embedding matrix singular values.
 
 ## Installation
 
